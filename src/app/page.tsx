@@ -343,13 +343,11 @@ export default function Home() {
                       alt="Tre personer skålar vid ett bord"
                       fill
                       sizes="200px"
-                      className="object-cover"
+                      className="object-cover opacity-70 -z-10 pointer-events-none"
                     />
                   )}
                   {/* Header inside box: day of week + month */}
-                  <div
-                    className={`absolute top-0 left-0 right-0 pt-2 text-center leading-3 ${photo ? "bg-[#ebe8df] pb-2" : ""}`}
-                  >
+                  <div className="absolute top-0 left-0 right-0 pt-2 text-center leading-3">
                     <div className="text-[12px] tracking-widest text-neutral-700">
                       {dow}
                     </div>
@@ -415,11 +413,7 @@ export default function Home() {
                   ) : null}
 
                   <span
-                    className={`${anton.className} z-10 select-none ${
-                      photo
-                        ? "absolute right-3 bottom-2 text-6xl text-white [text-shadow:0_1px_6px_#000]"
-                        : "relative pt-8 text-8xl text-neutral-900"
-                    }`}
+                    className={`${anton.className} pt-8 text-8xl sm:text-8xl text-neutral-900 select-none relative z-10`}
                   >
                     {day}
                   </span>
