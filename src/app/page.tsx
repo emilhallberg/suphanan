@@ -9,7 +9,6 @@ import Link from "next/link";
 
 import AutoFitText from "@/ui/auto-fit-text";
 import Countdown from "@/ui/countdown";
-import SignUp, { OPTIONS } from "@/ui/sign-up";
 
 const anton = Anton({
   weight: "400",
@@ -20,6 +19,16 @@ const handwritten = Homemade_Apple({
   weight: "400",
   subsets: ["latin"],
 });
+
+const birthdayWeek = [
+  { day: 1, dow: "TISDAG" },
+  { day: 2, dow: "ONSDAG" },
+  { day: 3, dow: "TORSDAG", photo: "/day-3-2026.jpg" },
+  { day: 4, dow: "FREDAG" },
+  { day: 5, dow: "LÖRDAG" },
+  { day: 6, dow: "SÖNDAG" },
+  { day: 7, dow: "MÅNDAG" },
+];
 
 export default function Home() {
   const heroRef = useRef<HTMLDivElement | null>(null);
@@ -155,7 +164,7 @@ export default function Home() {
                   className={`${anton.className} text-accent uppercase max-w-full`}
                   max={200}
                 >
-                  SUPPIS 30
+                  SUPPIS 31
                 </AutoFitText>
               </div>
               <div
@@ -291,7 +300,7 @@ export default function Home() {
                     key={`${dup}-${index}`}
                     className={`${handwritten.className} text-2xl`}
                   >
-                    birthday week
+                    birthday weekend
                   </p>
                 ))}
               </div>
@@ -319,28 +328,28 @@ export default function Home() {
               className="pointer-events-none"
             />
           </div>
-          <SignUp />
           <div className="w-full grid grid-cols-1 place-items-center pb-8">
-            {OPTIONS.map(({ day, dow, circled, occupied, backgroundImage }) => (
+            {birthdayWeek.map(({ day, dow, photo }) => (
               <div
                 key={day}
+                id={`december-${day}`}
                 className="w-50 flex flex-col items-stretch border-t last:border-b border-x"
               >
                 {/* Day cell with internal header */}
                 <div className="relative flex items-center justify-center h-55 sm:h-60 lg:h-56 border-neutral-700 bg-transparent">
-                  {/* Optional background image */}
-                  {backgroundImage ? (
+                  {photo && (
                     <Image
-                      src={backgroundImage}
-                      alt=""
+                      src={photo}
+                      alt="Tre personer skålar vid ett bord"
                       fill
-                      sizes="(max-width: 640px) 88vw, 520px"
-                      className="object-cover opacity-70 -z-10 pointer-events-none"
-                      aria-hidden
+                      sizes="200px"
+                      className="object-cover"
                     />
-                  ) : null}
+                  )}
                   {/* Header inside box: day of week + month */}
-                  <div className="absolute top-0 left-0 right-0 pt-2 text-center leading-3">
+                  <div
+                    className={`absolute top-0 left-0 right-0 pt-2 text-center leading-3 ${photo ? "bg-[#ebe8df] pb-2" : ""}`}
+                  >
                     <div className="text-[12px] tracking-widest text-neutral-700">
                       {dow}
                     </div>
@@ -395,7 +404,7 @@ export default function Home() {
                     </div>
                   ) : null}
                   {/* Brush circle behind number */}
-                  {circled ? (
+                  {day === 7 ? (
                     <div className="absolute pt-3">
                       {/* Use mask to tint the PNG with the accent color */}
                       <div
@@ -406,18 +415,14 @@ export default function Home() {
                   ) : null}
 
                   <span
-                    className={`${anton.className} pt-8 text-8xl sm:text-8xl text-neutral-900 select-none relative z-10`}
+                    className={`${anton.className} z-10 select-none ${
+                      photo
+                        ? "absolute right-3 bottom-2 text-6xl text-white [text-shadow:0_1px_6px_#000]"
+                        : "relative pt-8 text-8xl text-neutral-900"
+                    }`}
                   >
                     {day}
                   </span>
-
-                  {occupied && !backgroundImage ? (
-                    <span
-                      className={`${handwritten.className} absolute font-bold right-1 bottom-8 origin-bottom-right -rotate-45 -translate-y-12 text-[#C70C12] text-xl tracking-normal pointer-events-none`}
-                    >
-                      Upptaget
-                    </span>
-                  ) : null}
                 </div>
               </div>
             ))}
@@ -498,7 +503,7 @@ export default function Home() {
               style={{ fontSize: 16 }}
             >
               <textPath href="#circlePath" startOffset="0%">
-                follow my birthday week
+                follow my birthday weekend
               </textPath>
             </text>
           </svg>
