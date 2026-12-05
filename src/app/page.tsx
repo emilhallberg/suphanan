@@ -23,8 +23,19 @@ const handwritten = Homemade_Apple({
 const birthdayWeek = [
   { day: 1, dow: "TISDAG" },
   { day: 2, dow: "ONSDAG" },
-  { day: 3, dow: "TORSDAG", photo: "/day-3-2026.jpg" },
-  { day: 4, dow: "FREDAG" },
+  {
+    day: 3,
+    dow: "TORSDAG",
+    photo: { src: "/day-3-2026.jpg", alt: "Tre personer skålar vid ett bord" },
+  },
+  {
+    day: 4,
+    dow: "FREDAG",
+    photo: {
+      src: "/day-4-2026.jpg",
+      alt: "Personer med partyhattar runt ett bord med tända ljus",
+    },
+  },
   { day: 5, dow: "LÖRDAG" },
   { day: 6, dow: "SÖNDAG" },
   { day: 7, dow: "MÅNDAG" },
@@ -339,8 +350,8 @@ export default function Home() {
                 <div className="relative flex items-center justify-center h-55 sm:h-60 lg:h-56 border-neutral-700 bg-transparent">
                   {photo && (
                     <Image
-                      src={photo}
-                      alt="Tre personer skålar vid ett bord"
+                      src={photo.src}
+                      alt={photo.alt}
                       fill
                       sizes="200px"
                       className="object-cover opacity-70 -z-10 pointer-events-none"
