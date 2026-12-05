@@ -36,7 +36,14 @@ const birthdayWeek = [
       alt: "Personer med partyhattar runt ett bord med tända ljus",
     },
   },
-  { day: 5, dow: "LÖRDAG" },
+  {
+    day: 5,
+    dow: "LÖRDAG",
+    photo: {
+      src: "/day-5-2026.jpg",
+      alt: "En person äter ramen vid ett fönster",
+    },
+  },
   { day: 6, dow: "SÖNDAG" },
   { day: 7, dow: "MÅNDAG" },
 ];
